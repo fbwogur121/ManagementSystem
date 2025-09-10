@@ -1,4 +1,4 @@
-package model;
+package model.domain;
 
 import vo.StudentVO;
 
@@ -9,18 +9,14 @@ import vo.StudentVO;
 public interface Student extends DBCommon {
     /**
      * 학생의 총점을 계산합니다.
-     *
      * 국어, 영어, 수학, 과학 점수를 합산하여 총점을 계산합니다.
-     *
      * @param studentVO 총점을 계산할 학생 객체
      */
     void total(StudentVO studentVO);
 
     /**
      * 학생의 평균 점수를 계산합니다.
-     *
      * 총점을 과목 수로 나누어 평균값을 계산합니다.
-     *
      * @param studentVO 평균 점수를 계산할 학생 객체
      */
     void average(StudentVO studentVO);

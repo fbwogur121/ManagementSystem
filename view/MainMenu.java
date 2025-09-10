@@ -181,7 +181,7 @@ public class MainMenu {
 
         String str = "\t%-10s%-10s%-10s%-10s%-10s%-10s%-10s%-10s%-5s\n";
         System.out.printf(
-                String.format(str, "학번", "이름", "국어", "영어", "수학", "과학", "합계", "평균", "등급")
+                String.format(str, "학번", "이름", "국어", "영어", "수학", "과학", "총점", "평균", "등급")
         );
         System.out.println("\t------------------------------------------------------------------------------------------------");
         control.totalSearch(sortNum);

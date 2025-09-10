@@ -1,11 +1,14 @@
-package model;
+package model.DAO;
 
+import model.domain.Student;
 import util.DBUtil;
 import vo.PersonVO;
 import vo.StudentVO;
 
 import java.sql.*;
 import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
 
 
 /**
@@ -35,7 +38,6 @@ public class StudentDAO implements Student {
      */
     public static StudentDAO getInstance() {
         if (dao == null) dao = new StudentDAO();
-
         return dao;
     }
 
@@ -250,17 +252,15 @@ public class StudentDAO implements Student {
         try {
             conn = DBUtil.getConnection();
 
-            // DELETE SQL 작성
             String sql = "DELETE FROM STUDENT WHERE SNO = ?";
             pstmt = conn.prepareStatement(sql);
             pstmt.setString(1, deleteNum);
 
-            int result = pstmt.executeUpdate(); // 실행
+            int result = pstmt.executeUpdate();
 
             if (result == 0) {
                 System.out.println("DB DELETE Failed!");
             } else {
-                // 리스트에서도 삭제
                 studentlist.removeIf(student -> student.getSno().equals(deleteNum));
             }
         } catch (SQLException e) {
@@ -280,6 +280,37 @@ public class StudentDAO implements Student {
      * @param sortNum 정렬 조건을 나타내는 번호
      */
     public void totalSearch(int sortNum) {
+
+        if(studentlist.isEmpty()){
+            this.connect();
+        }
+
+        if(studentlist.isEmpty()){
+            System.out.println("Student 테이블에 학생 데이터 없음.");
+        }
+
+        Comparator<StudentVO> comparator;
+        switch (sortNum){
+            case 1:
+                comparator = Comparator.comparing(StudentVO::getName);
+                break;
+            case 2:
+                comparator = Comparator.comparing(StudentVO::getSno);
+                break;
+            case 3:
+                comparator = Comparator.comparing(StudentVO::getTotal).reversed();
+                break;
+            default:
+                System.out.println("1,2,3 중 선택해 주세요");
+                return;
+        }
+
+        List<StudentVO> sortedList = new ArrayList<>(studentlist);
+        sortedList.sort(comparator);
+
+        for (StudentVO s : sortedList) {
+            System.out.println(s);
+        }
 
     }
 

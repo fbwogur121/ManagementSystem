@@ -1,6 +1,6 @@
 package controller;
 
-import model.StudentDAO;
+import model.DAO.StudentDAO;
 import vo.PersonVO;
 
 

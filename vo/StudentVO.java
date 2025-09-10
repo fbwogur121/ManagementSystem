@@ -71,7 +71,7 @@ public class StudentVO extends PersonVO implements Comparable<StudentVO> {
     public String toString() {
 
         String str = "\t%-12s%-11s%-11d%-11d%-11d%-11d%-11d%-12.1f%-8s";
-        return String.format(str, sno, name, korean, english, math, science, total, average);
+        return String.format(str, sno, name, korean, english, math, science, total, average, grade);
     }
 
     public String getSno() {
